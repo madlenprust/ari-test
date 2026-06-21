@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ari-agent"
+version = "0.1.0"
+description = "Linux-first autonomous agent scaffold with token-aware context, long memory, and safe self-upgrade hooks."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Alex and Codex" }]
+dependencies = [
+  "pypdf>=4.0.0",
+  "python-docx>=1.1.0",
+]
+
+[project.scripts]
+ari = "ari_agent.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

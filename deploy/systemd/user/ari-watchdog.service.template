@@ -1,0 +1,15 @@
+[Unit]
+Description=Ari watchdog service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__ARI_REPO_DIR__
+EnvironmentFile=%h/.config/ari-agent/ari.env
+ExecStart=__ARI_VENV_DIR__/bin/ari watchdog --interval-sec 15 --limit 10
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
